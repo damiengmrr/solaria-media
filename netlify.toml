@@ -2,6 +2,12 @@
 [build]
   publish = "."
 
+[[redirects]]
+  from = "https://solariamedia.netlify.app/*"
+  to = "https://solariamedia.fr/:splat"
+  status = 301
+  force = true
+
 # En-têtes sans effet sur le rendu. La politique de cache par défaut de
 # Netlify (revalidation à chaque visite, ETag) est conservée : un visuel
 # remplacé sous le même nom est servi à jour immédiatement.
@@ -15,3 +21,8 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/MAQUETTE_V5_ORIGINALE_INCHANGEE.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

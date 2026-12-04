@@ -8,7 +8,13 @@
    les URL sans « .html » (Netlify) sont reconnues. */
 (()=>{
  const names=['index','agence','expertises','realisations','contact'];
- const pageTitles={index:'Solaria Media | Accueil',agence:'Solaria Media | L’agence',expertises:'Solaria Media | Expertises',realisations:'Solaria Media | Réalisations',contact:'Solaria Media | Contact'};
+ const pageMeta={
+  index:['Solaria Media | Agence de communication et marketing à La Réunion','Solaria Media, agence de communication et marketing à Saint-Denis, La Réunion. Conseil, identité visuelle, digital, objets publicitaires et campagnes.','/'],
+  agence:['Agence de communication à Saint-Denis, La Réunion | Solaria Media','Découvrez Solaria Media, agence de communication et de marketing basée à Saint-Denis, La Réunion : stratégie, création et déploiement.','/agence.html'],
+  expertises:['Expertises en communication et marketing à La Réunion | Solaria Media','Communication digitale, identité visuelle, objets publicitaires et campagnes marketing : les expertises de Solaria Media à La Réunion.','/expertises.html'],
+  realisations:['Univers visuels et réalisations | Solaria Media La Réunion','Explorez les univers visuels de Solaria Media : communication digitale, identité, objets publicitaires et campagnes à La Réunion.','/realisations.html'],
+  contact:['Contactez Solaria Media | Agence de communication Saint-Denis','Parlez de votre projet à Solaria Media, agence de communication et de marketing basée à Saint-Denis, La Réunion.','/contact.html']
+ };
  const views=document.querySelectorAll('[data-view]');
  const ROUTE=/^#\/(index|agence|expertises|realisations|contact)(?:\/(.+))?$/;
  const PATH=/\/(index|agence|expertises|realisations|contact)(?:\.html)?\/?$/;
@@ -24,7 +30,14 @@
  function apply(name,project){
   views.forEach(v=>v.hidden=v.dataset.view!==name);
   document.querySelectorAll('.nav-desktop a,.nav-mobile a').forEach(a=>{const active=a.getAttribute('href')===name+'.html';a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  document.title=pageTitles[name];
+  const [title,description,path]=pageMeta[name];
+  document.title=title;
+  document.querySelector('meta[name="description"]').content=description;
+  document.querySelector('meta[property="og:title"]').content=title;
+  document.querySelector('meta[property="og:description"]').content=description;
+  const url='https://solariamedia.fr'+path;
+  document.querySelector('link[rel="canonical"]').href=url;
+  document.querySelector('meta[property="og:url"]').content=url;
   const mob=document.getElementById('nav-mobile');if(mob){mob.hidden=true;const btn=document.querySelector('.menu-toggle');btn?.setAttribute('aria-expanded','false');btn?.setAttribute('aria-label','Ouvrir le menu')}
   if(project){const select=document.querySelector('#project');if(select?.querySelector('option[value="'+project+'"]'))select.value=project}
  }
