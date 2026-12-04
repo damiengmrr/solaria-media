@@ -1,5 +1,5 @@
 /* Navigation entre les cinq vues.
-   Comportement d'origine conservé : une seule maquette, vues [data-view],
+   Comportement d'origine conservé : une seule interface, vues [data-view],
    URL en #/vue, titres, menu mobile, présélection ?projet=. La mise en
    scène des passages est confiée à SolariaMotion lorsqu'il est disponible.
    Corrections (voir MOTION_CHANGELOG.md) : les ancres internes (#digital,

@@ -564,7 +564,7 @@ BEATS.contact=[
     c.frames(el,{opacity:0,transform:'translateY(48px) scale(.965)'},{delay:160,dur:1300,kind:'panel'});
     c.lines($('h2',el),{delay:380});
     c.sweep($(':scope>p',el),{delay:520});
-    $$('.field,.demo-disclaimer,.submit-button',el).forEach((f,i)=>c.rise(f,{delay:600+i*70,y:16,dur:900}));
+    $$('.field,,.submit-button',el).forEach((f,i)=>c.rise(f,{delay:600+i*70,y:16,dur:900}));
   },{hero:true}],
   ['.contact-bottom-inner',(c,el)=>{c.sweep($('p',el),{dur:1100});$$('a',el).forEach((a,i)=>c.sweep(a,{delay:220+i*140}))}],
 ];
@@ -592,7 +592,7 @@ function run(scope,b,mode,base=0,opts){
   const c=ctx(scope,b,mode,base,opts||b.runOpts);
   c.scope=scope;
   // Blocs de texte placés sous une image sans dimensions (chargement différé) :
-  // invisibles avant leur entrée, comme dans la version d'origine, pour que le
+  // invisibles avant leur entrée, comme dans la version initiale, pour que le
   // décalage provoqué par l'image ne compte pas dans le CLS.
   if(b.root){if(mode==='hold')hold(scope,b,b.el,{opacity:0},null,'root');else release(b.el,null,'root')}
   try{b.fn(c,b.el)}catch(err){
